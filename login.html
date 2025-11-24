@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>🌞 SolarVerify - Login</title>
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg,#fff4df,#ffe6c7);
+    color: #1e2432;
+}
+a { text-decoration: none; }
+
+/* NAVBAR */
+.navbar {
+    background: #ffffffcc;
+    backdrop-filter: blur(10px);
+    padding: 18px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1.8px solid #e6e9ef;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+}
+.navbar .logo { font-size: 30px; font-weight: 700; color: #ff7a00; }
+.navbar a {
+    margin-left: 15px; 
+    color:#333; 
+    font-weight:500; 
+    padding:10px 16px; 
+    border-radius:8px;
+    transition:0.3s;
+    font-size:16px;
+}
+.navbar a:hover {
+    background:#ff7a00; 
+    color:#fff; 
+    box-shadow: 0 6px 15px rgba(255,122,0,0.35);
+}
+
+/* LOGIN SECTION */
+.login-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 80px 0;
+}
+.login-box {
+    background: linear-gradient(145deg,#fff8e6,#ffe1c7);
+    padding: 60px 50px;
+    border-radius: 25px;
+    box-shadow: 0 20px 50px rgba(255,136,0,0.25);
+    width: 420px;
+    text-align: center;
+}
+.login-box h1 { font-size: 42px; margin-bottom: 25px; color: #ff7a00; }
+.login-box label { display: block; text-align: left; margin-bottom: 6px; font-weight: 500; color: #4b4b4d; }
+.login-box input, .login-box select {
+    width: 100%;
+    padding: 16px 20px;
+    margin-bottom: 20px;
+    border: 2px solid #ffd199;
+    border-radius: 12px;
+    font-size: 16px;
+    outline: none;
+    box-sizing: border-box;
+}
+.login-box input:focus, .login-box select:focus {
+    border-color: #ff7a00;
+    box-shadow: 0 6px 20px rgba(255,122,0,0.35);
+}
+.login-box button {
+    background: linear-gradient(135deg,#ff9623,#ff7a00);
+    color: #fff;
+    font-size: 20px;
+    font-weight: 700;
+    padding: 16px;
+    width: 100%;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.4s;
+    box-shadow: 0 8px 20px rgba(255,122,0,0.3);
+}
+.login-box button:hover {
+    box-shadow: 0 12px 30px rgba(255,122,0,0.45);
+    transform: translateY(-2px) scale(1.01);
+}
+.login-box .register-link { display: block; font-size: 15px; color: #ff7a00; margin-top: 12px; }
+.login-box .register-link:hover { text-decoration: underline; }
+
+.footer {
+    background: linear-gradient(135deg,#0b1e39,#0a233d);
+    color: #fff;
+    padding: 50px 0 25px;
+    border-top: 4px solid #4db6ff;
+    text-align: center;
+}
+</style>
+</head>
+<body>
+
+<div class="navbar">
+    <div class="logo">🌞 SolarVerify</div>
+    <div>
+        <a href="home.html">🏠 Home</a>
+        <a href="about.html">ℹ️ About</a>
+        <a href="rules.html">📜 Rules</a>
+    </div>
+</div>
+
+<section class="login-section">
+    <div class="login-box">
+        <h1>🔑 Login</h1>
+        <label for="role">Select Role 🌟</label>
+        <select id="role">
+            <option value="user">👤 User</option>
+            <option value="officer">👮 Officer</option>
+        </select>
+        <label for="email">📧 Email</label>
+        <input type="email" id="email" placeholder="Enter your email" />
+        <label for="password">🔒 Password</label>
+        <input type="password" id="password" placeholder="Enter your password" />
+        <button onclick="login()">🚀 Login</button>
+        <a href="register_user.html" class="register-link">👤 New User? Register Here</a>
+        <a href="register_officer.html" class="register-link">👮 Officer? Register Here</a>
+    </div>
+</section>
+
+<footer class="footer">
+    <p>🌞 SolarVerify • AI-Powered Rooftop Solar Verification</p>
+    <p>© 2025 All Rights Reserved • PM Surya Ghar Yojana Initiative</p>
+</footer>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-auth.js";
+import { getDatabase, ref, get } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-database.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBeGp0fv5BEWSrmXs06DKr0ngecK8i4gAU",
+  authDomain: "toproof-59f37.firebaseapp.com",
+  databaseURL: "https://toproof-59f37-default-rtdb.firebaseio.com",
+  projectId: "toproof-59f37",
+  storageBucket: "toproof-59f37.appspot.com",
+  messagingSenderId: "1091522288480",
+  appId: "1:1091522288480:web:8e3b430bf84ec5d5cc9c05"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const database = getDatabase(app);
+
+window.login = async function() {
+    const email = document.getElementById('email').value.trim();
+    const password = document.getElementById('password').value;
+    const role = document.getElementById('role').value;
+
+    if(!email || !password){
+        alert("⚠️ Please enter email and password!");
+        return;
+    }
+
+    try {
+        const userCredential = await signInWithEmailAndPassword(auth, email, password);
+        const uid = userCredential.user.uid;
+
+        const roleRef = ref(database, role + "s/" + uid);
+        const snapshot = await get(roleRef);
+
+        if(snapshot.exists()){
+            alert("✅ Login successful! Redirecting...");
+            window.location.href = role === "user" ? "user_dashboard.html" : "officer_dashboard.html";
+        } else {
+            alert("❌ Role mismatch! You are not registered under this role.");
+        }
+    } catch(error) {
+        let msg = "";
+        switch(error.code){
+            case "auth/invalid-email": msg="❌ Invalid email address!"; break;
+            case "auth/user-disabled": msg="🚫 User account disabled!"; break;
+            case "auth/user-not-found": msg="❌ No account found!"; break;
+            case "auth/wrong-password": msg="🔒 Incorrect password!"; break;
+            case "auth/network-request-failed": msg="🌐 Network error!"; break;
+            default: msg="⚠️ " + error.message;
+        }
+        alert(msg);
+    }
+};
+</script>
+
+</body>
+</html>

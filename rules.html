@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rules - SolarVerify</title>
+<style>
+body {
+    margin: 0;
+    font-family: "Poppins", sans-serif;
+    background: #f4f7fb;
+    color: #1e2432;
+}
+a {text-decoration:none;}
+
+/* NAVBAR */
+.navbar {
+    background: #ffffffcc;
+    backdrop-filter: blur(10px);
+    padding: 18px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1.8px solid #e6e9ef;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+}
+.navbar .logo { font-size: 30px; font-weight: 700; color: #ff7a00; }
+.navbar a { margin-left: 25px; color:#333; font-weight:500; padding:8px 14px; border-radius:6px; transition:0.3s; }
+.navbar a:hover { background:#ff7a00; color:#fff; box-shadow:0 4px 10px rgba(255,122,0,0.3); }
+
+/* SECTION TITLE */
+.section-title { text-align:center; font-size:36px; margin:60px 0 40px; color:#111; font-weight:700; }
+
+/* ELIGIBILITY & GUIDELINES BOX */
+.info-section { display:flex; flex-wrap:wrap; gap:30px; justify-content:center; padding:0 8%; }
+.info-box { background: linear-gradient(145deg,#fff4e6,#ffe6c7); padding:30px 25px; border-radius:20px; box-shadow:0 12px 30px rgba(255,122,0,0.2); width:300px; transition:transform 0.35s ease; }
+.info-box h3 { font-size:24px; color:#ff7a00; margin-bottom:15px; }
+.info-box ul { list-style:none; padding:0; margin:0; font-size:17px; line-height:1.6; color:#333; }
+.info-box ul li { margin:8px 0; }
+
+/* COMPACT CARDS FOR DOCUMENTS */
+.info-section.compact { justify-content:space-around; }
+.info-section.compact .info-box { width:230px; padding:25px; font-size:16px; }
+.info-box:hover { transform:translateY(-6px) scale(1.02); box-shadow:0 18px 35px rgba(255,122,0,0.25); }
+
+/* VERIFICATION PROCESS */
+.steps-section { padding:60px 8%; background:#fff7eb; border-radius:20px; display:flex; justify-content:space-around; flex-wrap:wrap; gap:30px; }
+.step-box {
+    background:white;
+    padding:25px;
+    border-radius:16px;
+    border:2px solid #ff7a003a;
+    text-align:center;
+    width:230px;
+    box-shadow:0 6px 20px rgba(0,0,0,0.07);
+    transition:0.3s;
+}
+.step-box:hover { transform:translateY(-6px); box-shadow:0 12px 25px rgba(255,122,0,0.2);}
+.step-box span { background:linear-gradient(135deg,#ff9623,#ff7a00); padding:12px 18px; border-radius:50%; color:white; font-size:24px; display:inline-block; margin-bottom:10px;}
+.step-box h3 { margin:10px 0; color:#ff7a00; font-size:20px; }
+.step-box p { color:#4b4b4d; font-size:15px; line-height:1.5; }
+
+/* APPLY BUTTON */
+.apply-btn { display:block; width:220px; margin:40px auto 80px; padding:15px 0; text-align:center; font-size:18px; font-weight:600; color:white; background:linear-gradient(135deg,#ff9623,#ff7a00); border-radius:12px; box-shadow:0 8px 20px rgba(255,122,0,0.3); transition:0.3s; }
+.apply-btn:hover { transform:translateY(-3px); box-shadow:0 12px 25px rgba(255,122,0,0.4); }
+
+/* FOOTER */
+.footer { background: linear-gradient(135deg,#0b1e39,#0a233d); color:#fff; padding:55px 0 25px; border-top:4px solid #4db6ff; }
+.footer-container { max-width:1200px; margin:auto; padding:0 40px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:35px; }
+.footer-section { flex:1; min-width:260px; padding:10px 20px; border-left:2px solid rgba(255,255,255,0.15);}
+.footer-section h3,h2 { margin-bottom:14px; font-weight:600; color:#ffffff;}
+.footer-section ul { list-style:none; padding:0;}
+.footer-section ul li { margin-bottom:10px;}
+.footer-section ul li a { color:#d5ecff; transition:0.3s; }
+.footer-section ul li a:hover { color:#4cc9ff; padding-left:6px;}
+.footer-bottom { text-align:center; margin-top:35px; padding-top:18px; font-size:14px; border-top:1px solid rgba(255,255,255,0.25); color:#c9eaff;}
+</style>
+</head>
+<body>
+
+<div class="navbar">
+    <div class="logo">🌞 SolarVerify</div>
+    <div>
+        <a href="home.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="rules.html">Rules</a>
+        <a href="login.html">Login</a>
+    </div>
+</div>
+
+<section class="section-title">Rules & Regulations 🌞 </section>
+
+<section class="info-section">
+    <div class="info-box">
+        <h3>✅ Eligibility Criteria</h3>
+        <ul>
+            <li>1.Rooftop must have minimum 100 sq ft clear area without obstructions</li>
+            <li>2.Solar panels must be clearly visible in uploaded images</li>
+            <li>3.Installation must comply with local building and safety codes</li>
+            <li>4.Applicant must own or have written permission for the property</li>
+            <li>5.Minimum 1 kW installation capacity required for subsidy</li>
+        </ul>
+    </div>
+</section>
+
+<section class="section-title">Required Documents</section>
+<section class="info-section compact">
+    <div class="info-box">
+        <h3>📷 Photo Requirements</h3>
+        <ul>
+            <li>High-resolution images (min 1920x1080)</li>
+            <li>Clear daylight photos</li>
+            <li>Multiple angles of rooftop</li>
+            <li>Close-up of solar panels</li>
+        </ul>
+    </div>
+    <div class="info-box">
+        <h3>📍 Location Data</h3>
+        <ul>
+            <li>Accurate GPS coordinates</li>
+            <li>Property address details</li>
+            <li>Pin code verification</li>
+            <li>Regional jurisdiction proof</li>
+        </ul>
+    </div>
+    <div class="info-box">
+        <h3>⚡ Installation Details</h3>
+        <ul>
+            <li>Panel specifications</li>
+            <li>Claimed capacity (kW)</li>
+            <li>Installation date</li>
+            <li>Installer certification</li>
+        </ul>
+    </div>
+    <div class="info-box">
+        <h3>🆔 Identity Proof</h3>
+        <ul>
+            <li>Aadhaar card</li>
+            <li>Property ownership docs</li>
+            <li>Electricity bill</li>
+            <li>Bank account details</li>
+        </ul>
+    </div>
+</section>
+
+<section class="section-title">Important Guidelines</section>
+<section class="info-section">
+    <div class="info-box">
+        <ul>
+            <li>📸 Photo Quality: Blurry, dark, or low-quality images will result in verification failure</li>
+            <li>📝 Accurate Information: Providing false capacity claims may lead to application rejection</li>
+            <li>🔄 Re-upload Requests: If AI detects issues, you may be asked to submit new photos</li>
+            <li>⏱ Processing Time: AI analysis is instant, officer verification may take 3-5 business days</li>
+        </ul>
+    </div>
+</section>
+
+<section class="section-title">Verification Process</section>
+<section class="steps-section">
+    <div class="step-box">
+        <span>01</span>
+        <h3>📤 Application Submission</h3>
+        <p>Upload rooftop images, location data, and claimed solar capacity</p>
+    </div>
+    <div class="step-box">
+        <span>02</span>
+        <h3>🤖 AI Analysis</h3>
+        <p>Automated detection of roof, panels, area calculation, and capacity estimation</p>
+    </div>
+    <div class="step-box">
+        <span>03</span>
+        <h3>👩‍💼 Officer Review</h3>
+        <p>Government officer verifies AI results and makes final approval decision</p>
+    </div>
+    <div class="step-box">
+        <span>04</span>
+        <h3>✅ Final Decision</h3>
+        <p>Receive email notification with approval status and next steps</p>
+    </div>
+</section>
+
+<a href="login.html" class="apply-btn">Ready to Apply?<br> Create Account</a>
+
+<footer class="footer">
+    <div class="footer-container">
+        <div class="footer-section brand">
+            <h2>🌞 SolarVerify</h2>
+            <p>AI-powered verification for PM Surya Ghar Rooftop Solar Yojana</p>
+        </div>
+        <div class="footer-section">
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="home.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="rules.html">Rules & Regulations</a></li>
+                <li><a href="login.html">Login</a></li>
+            </ul>
+        </div>
+        <div class="footer-section contact">
+            <h3>Contact</h3>
+            <p>📧 bathalabalaji555@gmail.com</p>
+            <p>📞 9182331171</p>
+            <p>📍 Kurnool, AP</p>
+        </div>
+    </div>
+    <div class="footer-bottom">© 2025 SolarVerify • All Rights Reserved • PM Surya Ghar Yojana</div>
+</footer>
+
+<script>
+console.log("Rules Page Loaded");
+</script>
+</body>
+</html>

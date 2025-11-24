@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>About - SolarVerify</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: "Poppins", sans-serif;
+    background: #f4f7fb;
+    color: #1e2432;
+}
+a { text-decoration:none; }
+
+/* NAVBAR */
+.navbar {
+    background: #ffffffcc;
+    backdrop-filter: blur(10px);
+    padding: 18px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1.8px solid #e6e9ef;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+}
+.navbar .logo {
+    font-size: 30px;
+    font-weight: 700;
+    color: #ff7a00;
+}
+.navbar a {
+    margin-left: 25px;
+    color:#333;
+    font-weight:500;
+    padding:8px 14px;
+    border-radius:6px;
+    transition:0.3s;
+}
+.navbar a:hover {
+    background:#ff7a00;
+    color:#fff;
+    box-shadow: 0 4px 10px rgba(255,122,0,0.3);
+}
+
+/* HERO */
+.hero {
+    padding: 80px 8%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+    background: linear-gradient(90deg,#fff4df,#ffe6c7);
+    border-bottom:2px solid #eee;
+    text-align: center;
+}
+.hero-text h1 {
+    font-size: 48px;
+    color:#1d1d1f;
+    line-height:1.2;
+    margin-bottom:15px;
+}
+.hero-text p {
+    font-size: 18px;
+    color:#4b4b4d;
+    max-width:900px;
+    margin:0 auto;
+}
+
+/* INFO CARDS */
+.info-section {
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:30px;
+    padding:40px 8%;
+}
+.info-box {
+    background: linear-gradient(145deg,#fff4e6,#ffe6c7);
+    padding:35px 25px;
+    border-radius:20px;
+    box-shadow:0 12px 30px rgba(255,122,0,0.2);
+    width:360px;
+    transition: transform 0.35s ease;
+    text-align:center;
+}
+.info-box h3 {
+    font-size:26px;
+    color:#ff7a00;
+    margin-bottom:18px;
+}
+.info-box p {
+    font-size:18px;
+    line-height:1.7;
+    color:#333;
+}
+.info-box:hover {
+    transform:translateY(-6px) scale(1.02);
+    box-shadow:0 18px 35px rgba(255,122,0,0.25);
+}
+
+/* WORKFLOW STEPS INLINE */
+.steps-section {
+    padding:60px 8%;
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:nowrap;
+    gap:20px;
+}
+.step-box {
+    background:white;
+    padding:28px;
+    border-radius:16px;
+    border:2px solid #ff7a003a;
+    text-align:center;
+    width:220px;
+    box-shadow:0 6px 20px rgba(0,0,0,0.07);
+    transition:0.3s;
+    flex-shrink:0;
+}
+.step-box:hover {
+    transform:translateY(-6px);
+    box-shadow:0 12px 25px rgba(255,122,0,0.2);
+}
+.step-box span {
+    background:linear-gradient(135deg,#ff9623,#ff7a00);
+    padding:15px 22px;
+    border-radius:50%;
+    color:white;
+    font-size:26px;
+    display:inline-block;
+    margin-bottom:12px;
+}
+.step-box h3 {
+    margin:10px 0;
+    color:#ff7a00;
+    font-size:20px;
+}
+.step-box p {
+    color:#4b4b4d;
+    font-size:15px;
+    line-height:1.5;
+}
+
+/* LIMITATIONS BOX */
+.limitations-box {
+    background: linear-gradient(145deg,#ffe6e6,#ffd6d6);
+    padding:40px;
+    border-radius:20px;
+    box-shadow:0 12px 30px rgba(255,100,0,0.25);
+    max-width:850px;
+    margin:60px auto;
+    text-align:center;
+}
+.limitations-box h3 {
+    font-size:26px;
+    color:#ff4b00;
+    margin-bottom:20px;
+}
+.limitations-box ul {
+    list-style:none;
+    padding:0;
+    margin:0;
+    font-size:18px;
+    line-height:1.7;
+    color:#333;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+}
+.limitations-box ul li {
+    margin:10px 0;
+    background:#fff1f0;
+    padding:12px 18px;
+    border-radius:12px;
+    width:100%;
+    max-width:700px;
+    text-align:left;
+    box-shadow:0 6px 20px rgba(255,122,0,0.15);
+}
+
+/* FOOTER */
+.footer {
+    background: linear-gradient(135deg,#0b1e39,#0a233d);
+    color:#fff;
+    padding:55px 0 25px;
+    border-top:4px solid #4db6ff;
+}
+.footer-container {
+    max-width:1200px;
+    margin:auto;
+    padding:0 40px;
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:35px;
+}
+.footer-section {
+    flex:1;
+    min-width:260px;
+    padding:10px 20px;
+    border-left:2px solid rgba(255,255,255,0.15);
+}
+.footer-section h3,h2 {
+    margin-bottom:14px;
+    font-weight:600;
+    color:#ffffff;
+}
+.footer-section ul { list-style:none; padding:0; }
+.footer-section ul li { margin-bottom:10px; }
+.footer-section ul li a {
+    color:#d5ecff;
+    transition:0.3s;
+}
+.footer-section ul li a:hover {
+    color:#4cc9ff;
+    padding-left:6px;
+}
+.footer-bottom {
+    text-align:center;
+    margin-top:35px;
+    padding-top:18px;
+    font-size:14px;
+    border-top:1px solid rgba(255,255,255,0.25);
+    color:#c9eaff;
+}
+</style>
+</head>
+<body>
+
+<div class="navbar">
+    <div class="logo">🌞 SolarVerify</div>
+    <div>
+        <a href="home.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="rules.html">Rules</a>
+        <a href="login.html">Login</a>
+    </div>
+</div>
+
+<section class="hero">
+    <div class="hero-text">
+        <h1> 🌞 AI-Powered Solar Verification</h1>
+        <p>We leverage cutting-edge <strong>AI technology</strong> with <strong>government oversight</strong> to deliver transparent, accurate, and fast rooftop solar verification for every Indian household.</p>
+    </div>
+</section>
+
+<section class="info-section">
+    <div class="info-box">
+        <h3>🎯 Our Mission</h3>
+        <p>Provide a reliable, transparent platform for verifying rooftop solar installations under PM Surya Ghar Yojana, enabling households to adopt renewable energy confidently.</p>
+    </div>
+    <div class="info-box">
+        <h3>🚀 Our Vision</h3>
+        <p>Combine AI and human oversight to ensure accurate verification, faster processing, and easier access to renewable energy for all Indian households.</p>
+    </div>
+</section>
+
+<section class="steps-section">
+    <div class="step-box">
+        <span>01</span>
+        <h3>🏠 Rooftop Detection</h3>
+        <p>Detects rooftops accurately, removing background objects for precise analysis.</p>
+    </div>
+    <div class="step-box">
+        <span>02</span>
+        <h3>🔆 Panel Recognition</h3>
+        <p>Locates and counts panels, considering type, orientation, and mounting.</p>
+    </div>
+    <div class="step-box">
+        <span>03</span>
+        <h3>⚡ Capacity Estimation</h3>
+        <p>Computes solar capacity using panel count and coverage metrics.</p>
+    </div>
+    <div class="step-box">
+        <span>04</span>
+        <h3>👩‍💼 Human Verification</h3>
+        <p>Government officers review AI outputs for fairness and accuracy.</p>
+    </div>
+</section>
+
+<section class="limitations-box">
+    <h3>⚠️ AI Limitations & Transparency</h3>
+    <ul>
+        <li>⚠️ AI may be less accurate with low-quality images, shadows, or obstructions.</li>
+        <li>🌙 Night-time photos or extreme angles may not process correctly.</li>
+        <li>📏 Capacity estimates are approximate, based on standard efficiency assumptions.</li>
+        <li>❌ AI does NOT auto-approve applications — human officer verification is required.</li>
+        <li>🔄 Continuous model improvements and bias documentation ensure fairness for all.</li>
+    </ul>
+</section>
+
+
+<footer class="footer">
+    <div class="footer-container">
+
+        <div class="footer-section brand">
+            <h2>🌞 SolarVerify</h2>
+            <p>AI-powered rooftop solar verification for PM Surya Ghar Yojana.</p>
+            <div class="social-icons">
+                <a href="#">🌐</a>
+                <a href="#">📘</a>
+                <a href="#">🐦</a>
+                <a href="#">▶️</a>
+            </div>
+        </div>
+
+        <div class="footer-section">
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="home.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="rules.html">Rules & Regulations</a></li>
+                <li><a href="login.html">Login</a></li>
+                
+            </ul>
+        </div>
+
+        <div class="footer-section contact">
+            <h3>Contact</h3>
+            <p>📧 bathalabalaji555@gmail.com</p>
+            <p>📞 9182331171</p>
+            <p>📍 Kurnool, AP</p>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        © 2025 SolarVerify • All Rights Reserved • PM Surya Ghar Yojana
+    </div>
+</footer>
+
+
+<script>
+console.log("Home Loaded");
+</script>
+
+</body>
+</html>
+

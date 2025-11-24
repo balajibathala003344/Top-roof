@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📝 SolarVerify — Apply for Rooftop Verification</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --brand1:#ff7a00;
+    --brand2:#ff9623;
+    --bg:#f4f7fb;
+    --card:#fff;
+    --muted:#6b6b6b;
+    --accent:#ffd8a8;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:'Poppins',sans-serif;
+    background: linear-gradient(180deg,#eef2f7,#fdfaf5 40%, #fff9f2 100%);
+    color:#1e2432;
+  }
+
+  .topbar{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:18px 6%; background:linear-gradient(90deg,#fffaf6,#fff2e6);
+    border-bottom:4px solid rgba(255,122,0,0.08);
+    box-shadow:0 6px 24px rgba(0,0,0,0.04);
+  }
+  .brand{ display:flex; align-items:center; gap:12px; }
+  .brand .logo{
+    width:52px; height:52px; border-radius:12px;
+    background:linear-gradient(135deg,var(--brand2),var(--brand1));
+    display:flex; align-items:center; justify-content:center; color:#fff; font-size:22px; font-weight:800;
+    box-shadow:0 8px 24px rgba(255,122,0,0.18);
+  }
+  .brand h1{ margin:0; font-size:20px; color:var(--brand1); letter-spacing:0.2px; }
+
+  .page{
+    max-width:880px; margin:28px auto; padding:0 18px 60px;
+  }
+
+  .app-card{
+    background:var(--card); border-radius:18px; padding:32px;
+    box-shadow:0 18px 40px rgba(255,122,0,0.10);
+    border: 6px solid rgba(255,186,110,0.14); position:relative;
+  }
+
+  h1{
+    text-align:center; color:var(--brand1); font-size:32px; margin-bottom:6px;
+  }
+  .sub{ text-align:center; color:var(--muted); font-size:15px; margin-bottom:28px; }
+
+  label{
+    display:block; margin-top:14px; font-weight:600; color:#333;
+  }
+  input, select{
+    width:100%; padding:14px; margin-top:6px; border-radius:12px; border:2px solid var(--accent);
+    outline:none; font-size:16px; transition:0.2s;
+  }
+  input:focus, select:focus{ border-color:var(--brand1); }
+
+  button{
+    width:100%; margin-top:28px; padding:16px; background:linear-gradient(90deg,var(--brand2),var(--brand1));
+    color:white; font-size:20px; border:none; border-radius:12px; cursor:pointer; font-weight:800;
+    transition:0.2s;
+  }
+  button:hover{ transform:scale(1.03); box-shadow:0 12px 28px rgba(255,122,0,0.2); }
+
+  .note{ font-size:14px; color:var(--muted); margin-top:8px; text-align:center; }
+
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand">
+    <div class="logo">☀️</div>
+    <div>
+      <h1>SolarVerify</h1>
+      <div style="font-size:13px;color:var(--muted);">AI-powered rooftop verification • PM Surya Ghar Yojana</div>
+    </div>
+  </div>
+</div>
+
+<div class="page">
+  <div class="app-card">
+    <h1>📝 Apply for Solar Subsidy</h1>
+    <p class="sub">Submit your rooftop verification application</p>
+
+    <form id="form">
+        <label>📛 Full Name</label>
+        <input type="text" id="name" readonly>
+
+        <label>📧 Email</label>
+        <input type="email" id="email" readonly>
+
+        <label>🏠 House / Door Number</label>
+        <input type="text" id="door">
+
+        <label>📍 State</label>
+        <select id="state">
+            <option>Andhra Pradesh</option>
+            <option>Telangana</option>
+            <option>Karnataka</option>
+            <option>Tamil Nadu</option>
+            <option>Maharashtra</option>
+        </select>
+
+        <label>📌 District</label>
+        <input type="text" id="district">
+
+        <label>🔢 Registered Number</label>
+        <input type="text" id="regno">
+
+        <label>🗓 Application Date</label>
+        <input type="date" id="date" readonly>
+
+        <label>📡 Latitude</label>
+        <input type="text" id="lat" readonly>
+
+        <label>📡 Longitude</label>
+        <input type="text" id="lon" readonly>
+
+        <button type="button" id="submitBtn">🚀 Submit Application</button>
+        <div class="note">⚠️ Only one application per user allowed</div>
+    </form>
+  </div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-app.js";
+import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-auth.js";
+import { getDatabase, ref, push, set, get } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-database.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBeGp0fv5BEWSrmXs06DKr0ngecK8i4gAU",
+  authDomain: "toproof-59f37.firebaseapp.com",
+  databaseURL: "https://toproof-59f37-default-rtdb.firebaseio.com",
+  projectId: "toproof-59f37",
+  storageBucket: "toproof-59f37.appspot.com",
+  messagingSenderId: "1091522288480",
+  appId: "1:1091522288480:web:8e3b430bf84ec5d5cc9c05"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth();
+const db = getDatabase(app);
+
+// Auto-fill user details + date + location
+let currentUID = null;
+
+onAuthStateChanged(auth, async (user) => {
+    if(!user){
+        alert("Login required");
+        window.location.href="login.html";
+        return;
+    }
+
+    currentUID = user.uid;
+    document.getElementById("email").value = user.email;
+    document.getElementById("name").value = user.email.split("@")[0].toUpperCase();
+
+    let today = new Date().toISOString().split("T")[0];
+    document.getElementById("date").value = today;
+
+    // Auto location
+    if(navigator.geolocation){
+        navigator.geolocation.getCurrentPosition(pos=>{
+            document.getElementById("lat").value = pos.coords.latitude.toFixed(6);
+            document.getElementById("lon").value = pos.coords.longitude.toFixed(6);
+        });
+    }
+
+    // Check if user already has an application
+    const appsRef = ref(db, `applications/${currentUID}`);
+    const snap = await get(appsRef);
+    if(snap.exists()){
+        alert("⚠️ You have already submitted an application. Redirecting to dashboard.");
+        window.location.href="user_dashboard.html";
+        return;
+    }
+});
+
+// Submit Application
+document.getElementById("submitBtn").addEventListener('click', async ()=>{
+    if(!currentUID) return;
+
+    const appRef = push(ref(db, "applications/" + currentUID));
+    const data = {
+        name: document.getElementById("name").value,
+        email: document.getElementById("email").value,
+        door: document.getElementById("door").value,
+        state: document.getElementById("state").value,
+        district: document.getElementById("district").value,
+        regno: document.getElementById("regno").value,
+        date: document.getElementById("date").value,
+        latitude: document.getElementById("lat").value,
+        longitude: document.getElementById("lon").value,
+        status:"PENDING"
+    };
+
+    await set(appRef, data);
+    alert("🎉 Application Submitted Successfully!");
+    window.location.href="user_dashboard.html";
+});
+</script>
+
+</body>
+</html>
